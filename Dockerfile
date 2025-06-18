@@ -17,8 +17,9 @@ RUN apt-get update && apt-get install -y \
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir -e .
 
-# Copiar el código fuente
+# Copiar el código fuente y archivos de configuración
 COPY src/ ./src/
+COPY assets/ ./assets/
 
 # Crear usuario no-root para seguridad
 RUN useradd --create-home --shell /bin/bash app \
