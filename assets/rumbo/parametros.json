@@ -1,0 +1,21 @@
+{
+    "gasto_adquisicion": 1176.3730641104,
+    "gasto_mantenimiento": 0,
+    "tasa_costo_capital_tir": 0.10,
+    "moce": 0.06,
+    "inflacion_anual": 0,
+    "margen_solvencia": 0.05,
+    "fondo_garantia": 0.35,
+    "ajuste_mortalidad": 150,
+    "moneda": "SOLES",
+    "valor_dolar": 2.8125,
+    "valor_soles": 12.7370625702721,
+    "tiene_asistencia": false,
+    "costo_mensual_asistencia_funeraria": 0,
+    "moneda_poliza": 12.7370625702721,
+    "fraccionamiento_primas": 1,
+    "comision": 0,
+    "costo_asistencia_funeraria": 0,
+    "impuesto_renta": 0,
+    "suma_asegurada_rumbo": 25000
+}
