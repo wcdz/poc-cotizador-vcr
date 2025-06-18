@@ -68,6 +68,7 @@ jobs:
           image: "us-docker.pkg.dev/${{ steps.auth.outputs.project_id }}/${{ secrets.GCP_ARTIFACT_REPOSITORY }}/${{ github.event.repository.name }}:${{ github.sha }}"
           service: "is-cr-${{ github.event.repository.name }}-${{ github.ref_name }}"
           region: "${{ secrets.GCP_REGION }}"
+          flags: "--allow-unauthenticated"
 
       - name: "Cloud Run URL"
         run: 'echo "${{ steps.deploy.outputs.url }}"'
