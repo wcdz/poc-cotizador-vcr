@@ -213,7 +213,7 @@ python -m venv venv
 
 # Activar entorno virtual
 # Windows
-venv\Scripts\activate
+source venv/Scripts/activate
 # macOS/Linux
 source venv/bin/activate
 ```
