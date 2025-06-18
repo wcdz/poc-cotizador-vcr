@@ -37,7 +37,7 @@ class JsonPeriodosCotizacionRepository(PeriodosCotizacionRepository):
             self.base_path = (
                 Path(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
                 / "assets"
-                / producto.upper()
+                / producto.lower()
             )
 
         self.periodos_path = self.base_path / "periodos_cotizacion.json"
