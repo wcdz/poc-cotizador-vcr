@@ -141,3 +141,53 @@ class CotizacionOutput(BaseModel):
     # prima: Optional[str] = None  # Para ENDOSOS
     rumbo: Optional[dict] = None  # Para RUMBO con porcentaje_devolucion y trea
     endosos: Optional[dict] = None  # Para ENDOSOS con porcentaje_devolucion y trea
+
+
+# Esquemas para soportar el formato del API Gateway
+class GatewayRequest(BaseModel):
+    """Modelo para manejar peticiones que vienen del API Gateway"""
+    api_id: Optional[str] = Field(None, description="ID del API Gateway")
+    body: dict = Field(..., description="Cuerpo de la petición del Gateway")
+    product: Optional[str] = Field(None, description="Producto del Gateway")
+    
+    
+class FlexibleCotizacionInput(BaseModel):
+    """Modelo flexible que puede recibir tanto formato directo como Gateway"""
+    # Campos para formato directo
+    producto: Optional[TipoProducto] = None
+    parametros: Optional[Union[ParametrosRumbo, ParametrosEndosos]] = None
+    
+    # Campos para formato Gateway
+    api_id: Optional[str] = None
+    body: Optional[dict] = None
+    product: Optional[str] = None
+    
+    def to_cotizacion_input(self) -> CotizacionInput:
+        """Convierte el formato flexible a CotizacionInput estándar"""
+        if self.producto is not None and self.parametros is not None:
+            # Formato directo
+            return CotizacionInput(producto=self.producto, parametros=self.parametros)
+        elif self.body is not None:
+            # Formato Gateway - extraer datos del body
+            if "producto" not in self.body or "parametros" not in self.body:
+                raise ValueError("El body del Gateway debe contener 'producto' y 'parametros'")
+            
+            # Validar que el producto sea válido
+            try:
+                producto = TipoProducto(self.body["producto"])
+            except ValueError:
+                raise ValueError(f"Producto '{self.body['producto']}' no es válido")
+            
+            # Crear los parámetros según el tipo de producto
+            parametros_data = self.body["parametros"]
+            
+            if producto == TipoProducto.RUMBO:
+                parametros = ParametrosRumbo(**parametros_data)
+            elif producto == TipoProducto.ENDOSOS:
+                parametros = ParametrosEndosos(**parametros_data)
+            else:
+                raise ValueError(f"Tipo de producto '{producto}' no soportado")
+            
+            return CotizacionInput(producto=producto, parametros=parametros)
+        else:
+            raise ValueError("Debe proporcionar datos en formato directo (producto/parametros) o Gateway (body)")
