@@ -382,6 +382,11 @@ class CotizadorService:
                 aporte_total=aporte_total,
                 devolucion_total=devolucion_total,
             )
+            
+            rentabilidad = self.rumbo.calcular_rentabilidad(
+                aporte_total=aporte_total,
+                ganancia_total=ganancia_total,
+            )
 
         # Crear la respuesta base
         respuesta = CotizacionOutput(
@@ -410,6 +415,7 @@ class CotizadorService:
                     "aporte_total": str(aporte_total),
                     "devolucion_total": str(devolucion_total),
                     "ganancia_total": str(ganancia_total),
+                    "rentabilidad": str(rentabilidad),
                 }
                 respuesta.rumbo = rumbo
             else:

@@ -53,8 +53,9 @@ class ResponseBuildingStep(PipelineStep):
                 "porcentaje_devolucion": str(round(context.porcentaje_devolucion_optimo, 2)),
                 "trea": str(round(context.trea, 2)),
                 "aporte_total": str(context.aporte_total),
-                "devolucion_total": str(round(context.devolucion_total, 2)),
                 "ganancia_total": str(round(context.ganancia_total, 2)),
+                "devolucion_total": str(round(context.devolucion_total, 2)),
+                "rentabilidad": str(round(context.rentabilidad, 2)),
                 "tabla_devolucion": str(context.tabla_devolucion),
             }
             context.output.rumbo = rumbo_data

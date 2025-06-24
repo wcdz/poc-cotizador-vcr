@@ -138,3 +138,6 @@ class Rumbo:
         return self.reserva_service.calcular_tabla_devolucion(
             periodo_vigencia, porcentaje_devolucion_optimo
         )
+        
+    def calcular_rentabilidad(self, aporte_total, ganancia_total):
+        return aporte_total - ganancia_total

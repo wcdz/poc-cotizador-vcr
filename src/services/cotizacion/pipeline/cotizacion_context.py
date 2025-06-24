@@ -69,6 +69,7 @@ class CotizacionContext:
     devolucion_total: Optional[float] = None
     ganancia_total: Optional[float] = None
     tabla_devolucion: Optional[str] = None
+    rentabilidad: Optional[float] = None
 
     # Respuesta final
     output: Optional[CotizacionOutput] = None

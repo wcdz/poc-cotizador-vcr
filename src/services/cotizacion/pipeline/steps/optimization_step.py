@@ -107,6 +107,11 @@ class OptimizationStep(PipelineStep):
                 periodo_vigencia=context.periodo_vigencia,
                 porcentaje_devolucion_optimo=context.porcentaje_devolucion_optimo,
             )
+            
+            context.rentabilidad = self.rumbo.calcular_rentabilidad(
+                aporte_total=context.aporte_total,
+                ganancia_total=context.ganancia_total,
+            )
         
         return context
     
