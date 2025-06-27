@@ -48,6 +48,7 @@ PROBABILIDAD_VIVOS_INICIAL = 1.0
 MESES_POR_AÑO = 12
 CONVERSION_PORMILL = 1000.0
 
+SUMA_ASEGURADAS_RUMBO = 25000
 
 # Clase para compatibilidad con el código existente
 class ConfiguracionOptimizacion:

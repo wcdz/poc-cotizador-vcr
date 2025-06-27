@@ -31,19 +31,20 @@ class ResponseBuildingStep(PipelineStep):
     def _build_rumbo_response(self, context: CotizacionContext) -> CotizacionContext:
         """Construye respuesta específica para RUMBO"""
         
-        # ✅ CORRECCIÓN: Crear nuevo objeto ParametrosRumbo limpio en lugar de diccionario
-        from src.models.schemas.cotizacion_schema import ParametrosRumbo
-        
-        parametros_limpios = ParametrosRumbo(
-            edad_actuarial=context.input.parametros.edad_actuarial,
-            periodo_vigencia=context.input.parametros.periodo_vigencia,
-            periodo_pago_primas=context.input.parametros.periodo_pago_primas,
-            sexo=context.input.parametros.sexo,
-            fumador=context.input.parametros.fumador,
-            prima=context.input.parametros.prima,
-            # Omitir campos que no queremos en la respuesta:
-            # suma_asegurada, porcentaje_devolucion, moneda, frecuencia_pago_primas
-        )
+        # ✅ CORRECCIÓN: Crear diccionario personalizado sin porcentaje_devolucion
+        # Los objetos Pydantic no tienen .pop(), usamos diccionario directo
+        parametros_limpios = {
+            "edad_actuarial": context.input.parametros.edad_actuarial,
+            "moneda": context.input.parametros.moneda,
+            "periodo_vigencia": context.input.parametros.periodo_vigencia,
+            "periodo_pago_primas": context.input.parametros.periodo_pago_primas,
+            "suma_asegurada": context.input.parametros.suma_asegurada,
+            "sexo": context.input.parametros.sexo,
+            "frecuencia_pago_primas": context.input.parametros.frecuencia_pago_primas,
+            "fumador": context.input.parametros.fumador,
+            "prima": context.input.parametros.prima,
+            # ❌ porcentaje_devolucion intencionalmente omitido
+        }
         
         context.output.parametros_entrada = parametros_limpios
         
