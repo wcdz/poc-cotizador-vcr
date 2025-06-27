@@ -5,7 +5,7 @@ from src.repositories.tasa_interes_repository import JsonTasaInteresRepository
 from src.repositories.factores_pago_repository import JsonFactoresPagoRepository
 from src.models.domain.parametros_calculados import ParametrosCalculados as ParametrosCalculadosDomain
 from src.models.schemas.cotizacion_schema import TipoProducto
-
+from src.core.constants import SUMA_ASEGURADAS_RUMBO
 
 class ParameterLoadingStep(PipelineStep):
     """Paso de carga de parámetros almacenados y calculados"""
@@ -85,7 +85,7 @@ class ParameterLoadingStep(PipelineStep):
             comision=parametros_dict.get("comision", 0.01),
             costo_asistencia_funeraria=parametros_dict.get("costo_asistencia_funeraria", 0.01),
             impuesto_renta=parametros_dict.get("impuesto_renta", 0.01),
-            suma_asegurada_rumbo=parametros_dict.get("suma_asegurada_rumbo", 0.01),
+            suma_asegurada_rumbo=parametros_dict.get("suma_asegurada_rumbo", SUMA_ASEGURADAS_RUMBO),
         )
     
     def _convertir_a_esquema(self, dominio: ParametrosCalculadosDomain):

@@ -9,6 +9,7 @@ from src.core.constants import (
     MINIMO_SUMAS_ASEGURADAS,
     MINIMO_PORCENTAJE_DEVOLUCION,
     MINIMO_PRIMA,
+    SUMA_ASEGURADAS_RUMBO,
 )
 from src.models.schemas.expuestos_mes_schema import ProyeccionActuarialOutput
 from src.models.schemas.gastos_schema import Gastos
@@ -42,7 +43,7 @@ class ParametrosBase(BaseModel):
         description="Periodo de pago de primas en años",
     )
     suma_asegurada: Optional[float] = Field(
-        default=0.01, gt=MINIMO_SUMAS_ASEGURADAS, description="Suma asegurada"
+        default=SUMA_ASEGURADAS_RUMBO, gt=MINIMO_SUMAS_ASEGURADAS, description="Suma asegurada"
     )
     sexo: Sexo
     frecuencia_pago_primas: Optional[FrecuenciaPago] = Field(
