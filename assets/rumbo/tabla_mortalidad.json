@@ -36,10 +36,10 @@
         "mujeres_fuma": 0.34
     },
     "24": {
-        "hombres_no_fuma": 0.26,
-        "mujeres_no_fuma": 0.35,
-        "hombres_fuma": 0.26,
-        "mujeres_fuma": 0.35
+        "hombres_no_fuma": 0.55,
+        "mujeres_no_fuma": 0.36,
+        "hombres_fuma": 0.55,
+        "mujeres_fuma": 0.36
     },
     "25": {
         "hombres_no_fuma": 0.55,
